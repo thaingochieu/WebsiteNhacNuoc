@@ -1,0 +1,473 @@
+/**
+ * Dữ liệu test tĩnh — dùng làm fallback khi DB không kết nối được.
+ * Ảnh đã upload lên Cloudinary (permanent URLs).
+ */
+
+const IMG = {
+  proj_biethu_thaodien:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603733/smartfountain/projects/proj_biethu_thaodien.jpg",
+  proj_vinhomes_hanoi:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603735/smartfountain/projects/proj_vinhomes_hanoi.jpg",
+  proj_resort_phuquoc:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603737/smartfountain/projects/proj_resort_phuquoc.jpg",
+  proj_hotel_danang:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603739/smartfountain/projects/proj_hotel_danang.jpg",
+  proj_park_phutho:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603742/smartfountain/projects/proj_park_phutho.jpg",
+  proj_quangtruong_thanhhoa:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603744/smartfountain/projects/proj_quangtruong_thanhhoa.jpg",
+  proj_shophouse_binhduong:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603746/smartfountain/projects/proj_shophouse_binhduong.jpg",
+  proj_vincom_hcm:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603749/smartfountain/projects/proj_vincom_hcm.jpg",
+  tmpl_compact_circle:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603751/smartfountain/templates/tmpl_compact_circle.jpg",
+  tmpl_garden_elegance:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603753/smartfountain/templates/tmpl_garden_elegance.jpg",
+  tmpl_rainbow_arch:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603756/smartfountain/templates/tmpl_rainbow_arch.jpg",
+  tmpl_lotus_float:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603758/smartfountain/templates/tmpl_lotus_float.jpg",
+  tmpl_waterfall_wall:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603761/smartfountain/templates/tmpl_waterfall_wall.jpg",
+  tmpl_grand_plaza:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603763/smartfountain/templates/tmpl_grand_plaza.jpg",
+  blog_led_sync:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603766/smartfountain/blog/blog_led_sync.jpg",
+  blog_maintenance:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603768/smartfountain/blog/blog_maintenance.jpg",
+  blog_design_trend:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603770/smartfountain/blog/blog_design_trend.jpg",
+  blog_home_guide:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603773/smartfountain/blog/blog_home_guide.jpg",
+  blog_ip68_tech:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603776/smartfountain/blog/blog_ip68_tech.jpg",
+  blog_resort_case:
+    "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603778/smartfountain/blog/blog_resort_case.jpg",
+};
+
+const now = new Date().toISOString();
+
+export const SEED_PROJECTS = [
+  {
+    id: "seed-proj-01",
+    title: "Đài Phun Nước Biệt Thự Thảo Điền",
+    location: "Quận 2, TP. Hồ Chí Minh",
+    category: "HOME",
+    year: 2024,
+    thumbnailUrl: IMG.proj_biethu_thaodien,
+    mediaUrls: [IMG.proj_biethu_thaodien, IMG.proj_vinhomes_hanoi],
+    description:
+      "Hệ thống nhạc nước cao cấp được thiết kế riêng cho biệt thự tại khu Thảo Điền, Quận 2. Diện tích 8m² với 24 vòi phun LED RGB 16 triệu màu đồng bộ âm nhạc hoàn toàn tự động. Toàn bộ thiết bị đạt chuẩn chống nước IP68, điều khiển tiện lợi qua ứng dụng smartphone.",
+    specs: {
+      "Diện tích": "8 m²",
+      "Số vòi phun": "24 vòi",
+      "Đèn LED": "RGB 16M màu IP68",
+      "Điều khiển": "App iOS/Android + Remote",
+      "Công suất": "2.5 kW",
+      "Bảo hành": "36 tháng",
+    },
+    isFeatured: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-02",
+    title: "Nhạc Nước Sân Vườn Biệt Thự Vinhomes",
+    location: "Gia Lâm, Hà Nội",
+    category: "HOME",
+    year: 2025,
+    thumbnailUrl: IMG.proj_vinhomes_hanoi,
+    mediaUrls: [IMG.proj_vinhomes_hanoi, IMG.proj_biethu_thaodien],
+    description:
+      "Tiểu cảnh nhạc nước lãng mạn cho biệt thự trong khu đô thị Vinhomes Ocean Park. Thiết kế tối giản, sang trọng với hồ nước hình tròn đường kính 3m. Vòi phun hình hoa sen đặc biệt, đèn LED ấm tạo không gian thư giãn lý tưởng sau giờ làm việc.",
+    specs: {
+      "Diện tích": "7 m²",
+      "Số vòi phun": "12 vòi",
+      "Kiểu vòi": "Hoa sen 5 cánh",
+      "Đèn LED": "Warm White IP68",
+      "Điều khiển": "Tự động theo lịch",
+      "Bảo hành": "24 tháng",
+    },
+    isFeatured: false,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-03",
+    title: "Nhạc Nước Resort Phú Quốc",
+    location: "Phú Quốc, Kiên Giang",
+    category: "RESORT",
+    year: 2024,
+    thumbnailUrl: IMG.proj_resort_phuquoc,
+    mediaUrls: [IMG.proj_resort_phuquoc, IMG.proj_hotel_danang],
+    description:
+      "Hệ thống đài phun nước nhạc nước ngoài trời cho resort 5 sao tại Phú Quốc. Diện tích 120m² với 80 vòi phun tạo hình nghệ thuật, 15 kịch bản âm nhạc thay đổi hàng đêm. Biểu diễn mỗi tối từ 20:00–22:00, điểm nhấn thu hút du khách.",
+    specs: {
+      "Diện tích": "120 m²",
+      "Số vòi phun": "80 vòi",
+      "Đèn LED": "RGB Full color IP68",
+      "Kịch bản": "15 chương trình",
+      "Công suất": "12 kW",
+      "Hệ thống âm thanh": "Surround 5.1 – 10kW",
+      "Bảo hành": "36 tháng",
+    },
+    isFeatured: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-04",
+    title: "Đài Phun Nước Khách Sạn The Cliff",
+    location: "Sơn Trà, Đà Nẵng",
+    category: "RESORT",
+    year: 2023,
+    thumbnailUrl: IMG.proj_hotel_danang,
+    mediaUrls: [IMG.proj_hotel_danang, IMG.proj_resort_phuquoc],
+    description:
+      "Hệ thống nhạc nước sang trọng tại sảnh ngoài trời khách sạn The Cliff Đà Nẵng. Kết hợp với tầm nhìn ra biển tuyệt đẹp tạo không gian nghỉ dưỡng đẳng cấp. Biểu diễn 3 lần/ngày, trở thành điểm check-in yêu thích của khách lưu trú.",
+    specs: {
+      "Diện tích": "45 m²",
+      "Số vòi phun": "36 vòi",
+      "Đèn LED": "RGB IP68",
+      "Âm thanh": "Line Array Surround 5.1",
+      "Kịch bản": "8 chương trình",
+      "Bảo hành": "36 tháng",
+    },
+    isFeatured: false,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-05",
+    title: "Nhạc Nước Công Viên Văn Lang",
+    location: "Việt Trì, Phú Thọ",
+    category: "PARK",
+    year: 2024,
+    thumbnailUrl: IMG.proj_park_phutho,
+    mediaUrls: [IMG.proj_park_phutho, IMG.proj_quangtruong_thanhhoa],
+    description:
+      "Đài phun nước nhạc nước lớn nhất tỉnh Phú Thọ tại Công Viên Văn Lang lịch sử. Diện tích 300m² với 150 vòi phun đa tầng và hệ thống laser màu. Biểu diễn tối thứ 6, 7 và Chủ nhật, thu hút hàng nghìn người dân mỗi cuối tuần.",
+    specs: {
+      "Diện tích": "300 m²",
+      "Số vòi phun": "150 vòi",
+      "Đèn LED": "RGB Full color IP68",
+      Laser: "20W Green/Red",
+      "Kịch bản": "25 chương trình",
+      "Công suất": "35 kW",
+      "Bảo hành": "36 tháng",
+    },
+    isFeatured: false,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-06",
+    title: "Đài Phun Nước Quảng Trường Lam Sơn",
+    location: "TP. Thanh Hóa, Thanh Hóa",
+    category: "PARK",
+    year: 2023,
+    thumbnailUrl: IMG.proj_quangtruong_thanhhoa,
+    mediaUrls: [IMG.proj_quangtruong_thanhhoa, IMG.proj_park_phutho],
+    description:
+      "Công trình nhạc nước biểu tượng của tỉnh Thanh Hóa tại Quảng Trường Lam Sơn lịch sử. Thiết kế lấy cảm hứng từ trống đồng Đông Sơn, kết hợp âm nhạc truyền thống và hiện đại. Điểm check-in nổi tiếng và niềm tự hào của người dân Xứ Thanh.",
+    specs: {
+      "Diện tích": "500 m²",
+      "Số vòi phun": "200 vòi",
+      "Đèn LED": "RGB + Laser IP68",
+      "Âm thanh": "Line Array 20kW",
+      "Kịch bản": "30 chương trình",
+      "Công suất": "55 kW",
+      "Bảo hành": "48 tháng",
+    },
+    isFeatured: false,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-07",
+    title: "Tiểu Cảnh Nhạc Nước Shophouse Aeon Mall",
+    location: "Bình Dương",
+    category: "COMMERCIAL",
+    year: 2025,
+    thumbnailUrl: IMG.proj_shophouse_binhduong,
+    mediaUrls: [IMG.proj_shophouse_binhduong, IMG.proj_vincom_hcm],
+    description:
+      "Hệ thống tiểu cảnh nhạc nước trong nhà cho khu shophouse thương mại tại Aeon Mall Bình Dương. Thiết kế hiện đại, tối giản với đèn LED trắng ấm, tạo điểm nhấn sang trọng thu hút khách mua sắm. Vận hành tự động 24/7 với bộ điều tốc tiết kiệm điện.",
+    specs: {
+      "Diện tích": "15 m²",
+      "Số vòi phun": "18 vòi",
+      "Đèn LED": "Warm White IP68",
+      "Điều khiển": "Tự động 24/7",
+      "Tiết kiệm điện": "VFD Inverter",
+      "Bảo hành": "24 tháng",
+    },
+    isFeatured: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-proj-08",
+    title: "Nhạc Nước Trung Tâm Thương Mại Vincom",
+    location: "Quận 9, TP. Hồ Chí Minh",
+    category: "COMMERCIAL",
+    year: 2024,
+    thumbnailUrl: IMG.proj_vincom_hcm,
+    mediaUrls: [IMG.proj_vincom_hcm, IMG.proj_shophouse_binhduong],
+    description:
+      "Đài phun nước nhạc nước ngoài trời tại khu plaza Vincom Mega Mall. Hoạt động từ 9:00–22:00 với 8 kịch bản âm nhạc xen kẽ. Điểm tổ chức sự kiện thường xuyên, tăng thời gian lưu trú và doanh thu cho các gian hàng.",
+    specs: {
+      "Diện tích": "60 m²",
+      "Số vòi phun": "48 vòi",
+      "Đèn LED": "RGB Full color IP68",
+      "Kịch bản": "8 chương trình",
+      "Công suất": "8 kW",
+      "Bảo hành": "36 tháng",
+    },
+    isFeatured: false,
+    createdAt: now,
+    updatedAt: now,
+  },
+];
+
+export const SEED_TEMPLATES = [
+  {
+    id: "seed-tmpl-01",
+    title: "Compact Circle — Tiểu Cảnh Tròn Mini",
+    description:
+      "Mẫu nhạc nước hình tròn nhỏ gọn, phù hợp cho ban công, hành lang và không gian nội thất. 8 vòi phun tạo vòng tròn bọt nước nhẹ nhàng, đèn LED 7 màu đổi theo nhịp nhạc. Lắp đặt trong 1 ngày, không cần đục đẽo kết cấu.",
+    imageUrl: IMG.tmpl_compact_circle,
+    videoUrl: null,
+    basePrice: 12000000,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-tmpl-02",
+    title: "Garden Elegance — Sân Vườn Tinh Tế",
+    description:
+      "Thiết kế sang trọng cho sân vườn biệt thự và townhouse. Hồ nước hình chữ nhật 3×2m với 16 vòi phun đối xứng, đèn LED RGB đa màu. Kịch bản lập trình sẵn 5 chế độ: Thư giãn, Vui tươi, Lãng mạn, Tiệc, Bình minh.",
+    imageUrl: IMG.tmpl_garden_elegance,
+    videoUrl: null,
+    basePrice: 22000000,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-tmpl-03",
+    title: "Rainbow Arch — Vòm Cầu Vồng",
+    description:
+      "Hiệu ứng cầu vồng nước ấn tượng với 2 vòi phun chéo nhau tạo thành cung tròn cao 1.5m. Đèn LED RGB chiếu xuyên qua nước tạo cầu vồng thật sự. Được ưa thích nhất cho lối vào biệt thự và sân vườn phong thủy.",
+    imageUrl: IMG.tmpl_rainbow_arch,
+    videoUrl: null,
+    basePrice: 18000000,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-tmpl-04",
+    title: "Lotus Float — Đài Hoa Sen Nổi",
+    description:
+      "Mẫu thiết kế lấy cảm hứng từ hoa sen Việt Nam. Bệ hoa sen nổi trên mặt nước, trung tâm là vòi phun chính cao 2m, xung quanh 12 vòi phun nhỏ tạo hình cánh hoa. Đặc biệt phù hợp cho sân vườn Á Đông, resort và spa.",
+    imageUrl: IMG.tmpl_lotus_float,
+    videoUrl: null,
+    basePrice: 28000000,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-tmpl-05",
+    title: "Waterfall Wall — Tường Nước Thác",
+    description:
+      "Bức tường nước từ kính cường lực cao 2m, nước chảy tầng tầng lớp lớp tạo âm thanh thác nước êm dịu. Tích hợp đèn LED nền sau kính. Phù hợp cho sảnh khách sạn, văn phòng cao cấp và showroom.",
+    imageUrl: IMG.tmpl_waterfall_wall,
+    videoUrl: null,
+    basePrice: 35000000,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-tmpl-06",
+    title: "Grand Plaza — Đài Phun Quảng Trường",
+    description:
+      "Mẫu đài phun nước quy mô lớn cho quảng trường, công viên và khu thương mại. Diện tích từ 50–200m², 40–120 vòi phun lập trình theo nhạc, hệ thống laser và đèn LED đồng bộ. Trọn gói từ thiết kế 3D đến lập trình 20+ kịch bản.",
+    imageUrl: IMG.tmpl_grand_plaza,
+    videoUrl: null,
+    basePrice: 85000000,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+];
+
+export const SEED_POSTS = [
+  {
+    id: "seed-post-01",
+    title:
+      "Đèn LED RGB Đồng Bộ Âm Nhạc: Công Nghệ Đứng Sau Nhạc Nước Thông Minh",
+    slug: "den-led-rgb-dong-bo-am-nhac",
+    summary:
+      "Khám phá cách hệ thống LED RGB 16 triệu màu phân tích nhịp điệu thời gian thực và tạo ra màn trình diễn ánh sáng-nước đồng bộ hoàn hảo trong từng millisecond.",
+    content: `<h2>Công nghệ LED RGB trong nhạc nước là gì?</h2><p>Hệ thống nhạc nước thông minh hiện đại không chỉ là những vòi phun nước đẹp mắt — đó là sự kết hợp tinh tế giữa kỹ thuật điện tử, xử lý tín hiệu âm thanh và điều khiển cơ học chính xác. Trái tim của hệ thống chính là bộ điều khiển LED RGB đồng bộ âm nhạc.</p><h2>Cách LED phân tích nhịp nhạc</h2><p>Bộ xử lý trung tâm liên tục phân tích tín hiệu âm thanh đầu vào, tách thành 3 dải tần: Bass điều khiển vòi phun chính tạo cột nước cao; Mid điều khiển nhóm vòi phun trung tạo hiệu ứng sóng; Treble điều khiển vòi phun nhỏ và tốc độ đổi màu LED.</p><h2>Chuẩn IP68 — Vì Sao Quan Trọng?</h2><p>Tất cả linh kiện LED trong môi trường nước phải đạt chuẩn IP68 — mức bảo vệ cao nhất theo tiêu chuẩn IEC 60529, đảm bảo tuổi thọ trên 10 năm ngay cả trong môi trường nước ngoài trời.</p>`,
+    coverImageUrl: IMG.blog_led_sync,
+    tags: ["Công nghệ", "LED RGB", "Kỹ thuật"],
+    authorName: "Smart Fountain",
+    isPublished: true,
+    publishedAt: "2026-05-10T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-post-02",
+    title:
+      "Hướng Dẫn Bảo Trì Nhạc Nước Định Kỳ: 5 Bước Đơn Giản Giúp Hệ Thống Bền 10+ Năm",
+    slug: "huong-dan-bao-tri-nhac-nuoc-dinh-ky",
+    summary:
+      "Bảo trì đúng cách là chìa khóa để nhạc nước hoạt động ổn định, tiết kiệm chi phí sửa chữa về lâu dài. Hãy cùng tìm hiểu quy trình bảo trì 5 bước chuẩn chuyên nghiệp.",
+    content: `<h2>Tại Sao Bảo Trì Định Kỳ Quan Trọng?</h2><p>Hệ thống nhạc nước hoạt động trong môi trường nước liên tục, tiếp xúc với bụi bẩn, rêu tảo và khoáng chất. Nếu không bảo trì đúng cách, đầu vòi phun có thể bị tắc, máy bơm quá tải và đèn LED giảm tuổi thọ nhanh chóng.</p><h2>5 Bước Bảo Trì Định Kỳ</h2><p>Bước 1: Kiểm tra hàng tuần (15 phút) — Quan sát trực quan toàn bộ hệ thống khi đang hoạt động.</p><p>Bước 2: Vệ sinh lọc bơm hàng tháng — Tắt điện, tháo lưới lọc đầu hút, rửa sạch.</p><p>Bước 3: Súc xả đầu vòi phun (3 tháng/lần) — Ngâm trong dung dịch axit citric loãng 30 phút.</p><p>Bước 4: Kiểm tra hệ thống điện (6 tháng/lần) — Kiểm tra gioăng chống nước, đo điện trở cách điện.</p><p>Bước 5: Vệ sinh bể nước và thay nước (6–12 tháng) — Bơm cạn bể, vệ sinh đáy, thay nước mới.</p>`,
+    coverImageUrl: IMG.blog_maintenance,
+    tags: ["Bảo trì", "Hướng dẫn", "Mẹo hay"],
+    authorName: "Smart Fountain",
+    isPublished: true,
+    publishedAt: "2026-05-20T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-post-03",
+    title:
+      "Xu Hướng Thiết Kế Nhạc Nước 2025: Tối Giản, Thông Minh & Bền Vững",
+    slug: "xu-huong-thiet-ke-nhac-nuoc-2025",
+    summary:
+      "Năm 2025 chứng kiến sự chuyển dịch mạnh mẽ: từ hoành tráng phô trương sang tinh tế tối giản, từ điều khiển thủ công sang AI tự động, và quan tâm hơn đến hiệu quả sử dụng nước.",
+    content: `<h2>1. Xu Hướng Tối Giản (Minimalist)</h2><p>Năm 2025, các nhà thiết kế cảnh quan cao cấp đang ưa chuộng triết lý "ít nhưng tinh". Một đài phun nước 5 vòi tinh tế chiếu sáng hoàn hảo còn gây ấn tượng mạnh hơn hệ thống 50 vòi hỗn loạn.</p><h2>2. Tích Hợp Smart Home & IoT</h2><p>Nhạc nước không còn là thiết bị độc lập. Xu hướng tích hợp với Google Home, Apple HomeKit, điều khiển bằng giọng nói đang bùng nổ.</p><h2>3. Công Nghệ Tiết Kiệm Nước</h2><p>Hệ thống tái tuần hoàn nước khép kín và cảm biến bay hơi tự điều chỉnh lưu lượng đang trở thành yêu cầu thiết kế bắt buộc.</p>`,
+    coverImageUrl: IMG.blog_design_trend,
+    tags: ["Xu hướng 2025", "Thiết kế", "Smart Home"],
+    authorName: "Smart Fountain",
+    isPublished: true,
+    publishedAt: "2026-06-01T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-post-04",
+    title:
+      "Lắp Đặt Nhạc Nước Tại Nhà: Những Điều Cần Biết Trước Khi Quyết Định",
+    slug: "lap-dat-nhac-nuoc-tai-nha-nhung-dieu-can-biet",
+    summary:
+      "Sở hữu đài phun nước nhạc nước tại nhà là giấc mơ của nhiều gia chủ. Trước khi đặt hàng, hãy cùng Smart Fountain tìm hiểu 7 yếu tố quan trọng để đảm bảo dự án thành công.",
+    content: `<h2>1. Diện Tích Tối Thiểu</h2><p>Chỉ cần 1.5m² bạn đã có thể lắp đặt tiểu cảnh nhạc nước nhỏ gọn cho ban công. Diện tích lý tưởng cho trải nghiệm đầy đủ là từ 4m² trở lên.</p><h2>2. Nguồn Điện & Đấu Nối</h2><p>Hệ thống nhạc nước cần nguồn điện riêng biệt qua aptomat chuyên dụng. Công suất hệ thống nhỏ (dưới 5m²) thường từ 500W–1kW.</p><h2>3. Chi Phí Vận Hành</h2><p>Hệ thống 5m² tiêu thụ khoảng 300–500W điện. Nếu mở 4 tiếng/ngày, chi phí điện chỉ khoảng 50.000–80.000đ/tháng.</p>`,
+    coverImageUrl: IMG.blog_home_guide,
+    tags: ["Hướng dẫn", "Nhà ở", "Mẹo chọn mua"],
+    authorName: "Smart Fountain",
+    isPublished: true,
+    publishedAt: "2026-06-05T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-post-05",
+    title:
+      "IP68 Là Gì? Tại Sao Đây Là Tiêu Chuẩn Bắt Buộc Cho Mọi Thiết Bị Nhạc Nước",
+    slug: "ip68-la-gi-tieu-chuan-bat-buoc-nhac-nuoc",
+    summary:
+      "IP68 không chỉ là con số trên catalog — đó là cam kết về độ an toàn và tuổi thọ thiết bị. Hiểu rõ tiêu chuẩn IP giúp bạn đưa ra quyết định đúng đắn khi đầu tư hệ thống nhạc nước.",
+    content: `<h2>Tiêu Chuẩn IP (Ingress Protection) Là Gì?</h2><p>IP là viết tắt của "Ingress Protection" — tiêu chuẩn quốc tế IEC 60529 đánh giá khả năng bảo vệ thiết bị điện tử khỏi bụi và nước. Mã IP gồm 2 chữ số: chữ số đầu là mức bảo vệ bụi (0–6), chữ số sau là mức bảo vệ nước (0–9K).</p><h2>Phân Tích Mã IP68</h2><p>Số 6 (bụi): Hoàn toàn kín — không có bụi nào lọt vào. Số 8 (nước): Chịu được ngâm liên tục ở độ sâu trên 1 mét.</p><h2>Tại Sao IP67 Chưa Đủ?</h2><p>IP67 chỉ chịu được ngâm 30 phút. Đèn LED lắp dưới bể nước hoạt động 8–12 tiếng/ngày liên tục — chỉ IP68 mới đảm bảo tuổi thọ thực tế trên 10 năm.</p>`,
+    coverImageUrl: IMG.blog_ip68_tech,
+    tags: ["Công nghệ", "IP68", "Tiêu chuẩn kỹ thuật"],
+    authorName: "Smart Fountain",
+    isPublished: true,
+    publishedAt: "2026-06-08T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-post-06",
+    title:
+      "Case Study: Nhạc Nước Resort 5 Sao — Từ Bản Vẽ Đến Công Trình Hoàn Thiện",
+    slug: "case-study-nhac-nuoc-resort-5-sao",
+    summary:
+      "Hành trình 4 tháng thiết kế và thi công hệ thống nhạc nước 120m² cho resort 5 sao tại Phú Quốc — những thách thức thực tế và bài học kinh nghiệm từ đội ngũ Smart Fountain.",
+    content: `<h2>Bối Cảnh Dự Án</h2><p>Tháng 2/2024, chúng tôi nhận yêu cầu từ resort 5 sao tại Phú Quốc: thiết kế hệ thống nhạc nước ngoài trời 120m², deadline 4 tháng để kịp mùa du lịch hè.</p><h2>Giai Đoạn 1: Khảo Sát & Thiết Kế</h2><p>Thách thức đầu tiên: nền đáy hồ chênh lệch cao độ 35cm. Phần mềm CFD được dùng để mô phỏng dòng chảy trước khi thi công.</p><h2>Giai Đoạn 2: Lập Trình Kịch Bản</h2><p>Đội lập trình nghe hơn 200 bài nhạc để chọn 15 bài phù hợp nhất, rồi lập trình từng kịch bản. Mỗi kịch bản mất trung bình 3 ngày để tinh chỉnh.</p><h2>Kết Quả</h2><p>Buổi khai trương thu hút 500 khách. Tỷ lệ đặt phòng tăng 23% trong 3 tháng sau khai trương.</p>`,
+    coverImageUrl: IMG.blog_resort_case,
+    tags: ["Case Study", "Resort", "Dự án thực tế"],
+    authorName: "Smart Fountain",
+    isPublished: true,
+    publishedAt: "2026-06-12T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  },
+];
+
+export const SEED_LEADS = [
+  {
+    id: "seed-lead-01",
+    fullName: "Nguyễn Văn An",
+    phone: "0901234567",
+    location: "Quận 7, TP. Hồ Chí Minh",
+    serviceType: "CUSTOM_AZ",
+    areaSize: "MEDIUM",
+    estimatedCost: null,
+    note: "Sân vườn biệt thự khoảng 15m², muốn có nhạc nước LED đổi màu theo nhạc",
+    status: "PENDING",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-lead-02",
+    fullName: "Trần Thị Bình",
+    phone: "0912345678",
+    location: "Hải Châu, Đà Nẵng",
+    serviceType: "READY_MADE",
+    areaSize: "SMALL",
+    estimatedCost: null,
+    note: "Ban công chung cư 3m², xem mẫu Compact Circle",
+    status: "CONTACTED",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-lead-03",
+    fullName: "Lê Hoàng Cường",
+    phone: "0987654321",
+    location: "Cầu Giấy, Hà Nội",
+    serviceType: "CUSTOM_AZ",
+    areaSize: "LARGE",
+    estimatedCost: null,
+    note: "Resort nghỉ dưỡng khu vực Ba Vì, diện tích bể 80m²",
+    status: "PENDING",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-lead-04",
+    fullName: "Phạm Minh Đức",
+    phone: "0978123456",
+    location: "Bình Chánh, TP. Hồ Chí Minh",
+    serviceType: "DEVICE_ONLY",
+    areaSize: "SMALL",
+    estimatedCost: null,
+    note: "Tự lắp, cần tư vấn bộ điều khiển và vòi phun phù hợp",
+    status: "CONTACTED",
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: "seed-lead-05",
+    fullName: "Vũ Thanh Hà",
+    phone: "0965432187",
+    location: "Thuận An, Bình Dương",
+    serviceType: "READY_MADE",
+    areaSize: "MEDIUM",
+    estimatedCost: null,
+    note: "Khu thương mại nhỏ, muốn tiểu cảnh nước ở sảnh tầng 1",
+    status: "DONE",
+    createdAt: now,
+    updatedAt: now,
+  },
+];

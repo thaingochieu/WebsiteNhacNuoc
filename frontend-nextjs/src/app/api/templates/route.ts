@@ -1,14 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, withTimeout } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { SEED_TEMPLATES } from "@/lib/seed-data";
 
 export async function GET() {
-  const templates = await prisma.designTemplate.findMany({
-    where: { isActive: true },
-    orderBy: { createdAt: "desc" },
-  });
-  return NextResponse.json(templates);
+  try {
+    const templates = await withTimeout(
+      prisma.designTemplate.findMany({
+        where: { isActive: true },
+        orderBy: { createdAt: "desc" },
+      })
+    );
+    return NextResponse.json(templates);
+  } catch {
+    return NextResponse.json(SEED_TEMPLATES);
+  }
 }
 
 export async function POST(req: NextRequest) {

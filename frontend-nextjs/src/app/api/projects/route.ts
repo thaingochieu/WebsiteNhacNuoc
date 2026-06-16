@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, withTimeout } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { SEED_PROJECTS } from "@/lib/seed-data";
 
 export async function GET() {
-  const projects = await prisma.project.findMany({ orderBy: { createdAt: "desc" } });
-  return NextResponse.json(projects);
+  try {
+    const projects = await withTimeout(
+      prisma.project.findMany({ orderBy: { createdAt: "desc" } })
+    );
+    return NextResponse.json(projects);
+  } catch {
+    return NextResponse.json(SEED_PROJECTS);
+  }
 }
 
 export async function POST(req: NextRequest) {
