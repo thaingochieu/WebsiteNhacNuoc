@@ -2,7 +2,7 @@
  * POST /api/seed — Chèn dữ liệu test vào database
  * Yêu cầu đăng nhập admin. Xóa dữ liệu cũ và tạo mới.
  */
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -51,9 +51,14 @@ const IMG = {
     "https://res.cloudinary.com/dfeeeoor1/image/upload/v1781603778/smartfountain/blog/blog_resort_case.jpg",
 };
 
-export async function POST() {
+export async function POST(req: NextRequest) {
+  // Accept either session auth OR Bearer token (ADMIN_PASSWORD)
+  const authHeader = req.headers.get("authorization");
+  const bearerToken = authHeader?.replace("Bearer ", "");
+  const isTokenValid = bearerToken === process.env.ADMIN_PASSWORD;
+
   const session = await getServerSession(authOptions);
-  if (!session) {
+  if (!session && !isTokenValid) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
