@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Yêu cầu báo giá từ khách hàng
+model Lead {
+  id            String   @id @default(uuid())
+  fullName      String
+  phone         String
+  location      String?
+  serviceType   String   // DEVICE_ONLY | READY_MADE | CUSTOM_AZ
+  areaSize      String   // SMALL | MEDIUM | LARGE
+  estimatedCost Float?
+  note          String?
+  status        String   @default("PENDING") // PENDING | CONTACTED | DONE
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Mẫu thiết kế sẵn có
+model DesignTemplate {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  imageUrl    String
+  videoUrl    String?
+  basePrice   Float
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Dự án thực tế đã hoàn thiện
+model Project {
+  id           String   @id @default(uuid())
+  title        String
+  location     String
+  category     String   // HOME | RESORT | PARK | COMMERCIAL
+  year         Int
+  thumbnailUrl String
+  mediaUrls    String[]
+  description  String?
+  specs        Json?
+  isFeatured   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Bài viết blog
+model Post {
+  id            String    @id @default(uuid())
+  title         String
+  slug          String    @unique
+  summary       String
+  content       String
+  coverImageUrl String?
+  tags          String[]
+  authorName    String    @default("Smart Fountain")
+  isPublished   Boolean   @default(false)
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}

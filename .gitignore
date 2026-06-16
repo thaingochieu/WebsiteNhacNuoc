@@ -1,0 +1,20 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files — KHÔNG BAO GIỜ commit
+.env
+.env.local
+.env.*.local
+
+# Next.js build output
+frontend-nextjs/.next/
+frontend-nextjs/node_modules/
+frontend-nextjs/.vercel/
+frontend-nextjs/out/
+
